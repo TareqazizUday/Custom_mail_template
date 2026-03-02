@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 96%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 270 55% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 240 10% 10%;
+
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 8% 46%;
+
+    --accent: 270 55% 95%;
+    --accent-foreground: 270 55% 36%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 270 55% 36%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 270 55% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 55% 95%;
+    --sidebar-accent-foreground: 270 55% 36%;
+    --sidebar-border: 220 13% 90%;
+    --sidebar-ring: 270 55% 36%;
+
+    /* Custom tokens */
+    --canvas-bg: 220 14% 94%;
+    --email-bg: 0 0% 100%;
+    --stepper-complete: 152 55% 45%;
+    --stepper-active: 270 55% 36%;
+    --stepper-inactive: 220 8% 70%;
+    --block-hover: 270 55% 97%;
+    --block-border: 220 13% 88%;
+    --toolbar-bg: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .editor-sidebar {
+    @apply bg-card border-r border-border h-full overflow-y-auto;
+  }
+
+  .editor-canvas {
+    @apply flex-1 overflow-y-auto;
+    background-color: hsl(var(--canvas-bg));
+  }
+
+  .block-item {
+    @apply flex flex-col items-center justify-center gap-2 p-4 rounded-lg border border-border bg-card cursor-grab
+           hover:border-primary/40 hover:bg-accent transition-all duration-150 select-none;
+  }
+
+  .block-item:active {
+    @apply cursor-grabbing shadow-md scale-[0.97];
+  }
+
+  .row-item {
+    @apply flex flex-col items-center gap-2 p-4 rounded-lg border border-border bg-card cursor-grab
+           hover:border-primary/40 hover:bg-accent transition-all duration-150 select-none;
+  }
+
+  .tab-btn {
+    @apply px-4 py-2.5 text-sm font-medium text-muted-foreground border-b-2 border-transparent transition-colors;
+  }
+
+  .tab-btn-active {
+    @apply text-primary border-primary;
+  }
+
+  .email-block-wrapper {
+    @apply relative border-2 border-transparent hover:border-primary/30 rounded transition-all cursor-pointer;
+  }
+
+  .email-block-wrapper.selected {
+    @apply border-primary;
+  }
+
+  .drop-zone {
+    @apply border-2 border-dashed border-primary/30 rounded-lg p-4 min-h-[60px] transition-colors;
+  }
+
+  .drop-zone.drag-over {
+    @apply border-primary bg-accent;
+  }
+
+  .settings-section {
+    @apply border-b border-border pb-4 mb-4;
+  }
+
+  .settings-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3;
+  }
+
+  .settings-field-label {
+    @apply text-sm font-medium text-foreground mb-1.5 block;
+  }
+
+  .color-input-wrapper {
+    @apply flex items-center gap-2 border border-border rounded-md px-2 py-1.5 bg-card;
+  }
+
+  /* 3D card container - perspective for children */
+  .card-3d-wrapper {
+    perspective: 1200px;
+    transform-style: preserve-3d;
+  }
+
+  .card-3d-inner {
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.2s ease-out, box-shadow 0.35s ease;
+    will-change: transform;
+  }
+
+  .card-3d-wrapper:hover .card-3d-inner {
+    transform: translateZ(28px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Staggered entrance animation for design page cards */
+  .card-entrance {
+    animation: cardEntrance 0.6s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  .card-entrance-1 { animation-delay: 0.05s; }
+  .card-entrance-2 { animation-delay: 0.12s; }
+  .card-entrance-3 { animation-delay: 0.19s; }
+  .card-entrance-4 { animation-delay: 0.26s; }
+  .card-entrance-5 { animation-delay: 0.33s; }
+  .card-entrance-6 { animation-delay: 0.4s; }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Home page 3D cards */
+.home-card-3d {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  animation: homeCardEntrance 0.7s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+.home-card-3d-inner {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.home-card-3d:hover .home-card-3d-inner {
+  transform: translateZ(20px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  box-shadow: 0 28px 56px -14px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes homeCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Luxe theme: Gold & Black (matches Home) – use data-theme="luxe" on wrapper */
+[data-theme="luxe"] {
+  --background: 0 0% 4%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 8%;
+  --card-foreground: 0 0% 98%;
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 63%;
+  --border: 0 0% 18%;
+  --primary: 43 96% 56%;
+  --primary-foreground: 0 0% 9%;
+  --accent: 43 96% 56% / 0.15;
+  --accent-foreground: 43 96% 56%;
+  --ring: 43 96% 56%;
+  --canvas-bg: 0 0% 6%;
+  --stepper-complete: 43 96% 56%;
+  --stepper-active: 43 96% 56%;
+  --stepper-inactive: 0 0% 35%;
+}
+
+/* Gold shimmer text for logo (used in AppNav and Home) */
+.text-shine-gold {
+  background: linear-gradient(
+    to right,
+    #bf953f 0%,
+    #fcf6ba 25%,
+    #b38728 50%,
+    #fbf5b7 75%,
+    #aa771c 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+}
+
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
